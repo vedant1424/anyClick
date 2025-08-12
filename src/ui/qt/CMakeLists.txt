@@ -74,14 +74,14 @@ if(APPLE)
   
   # Check if this is a dev build
   if(DEFINED ANYCLICK_DEV_BUILD AND ANYCLICK_DEV_BUILD)
-    echo(STATUS "Development build: Using system Qt (no bundling)")
+    message(STATUS "Development build: Using system Qt (no bundling)")
     # For dev builds, use system Qt directly - no rpath changes
     set_target_properties(anyclick_gui PROPERTIES
       MACOSX_RPATH FALSE
       SKIP_BUILD_RPATH TRUE
     )
   else()
-    echo(STATUS "Production build: Bundling Qt frameworks")
+    message(STATUS "Production build: Bundling Qt frameworks")
     # For production builds, bundle Qt properly
     set_target_properties(anyclick_gui PROPERTIES
       MACOSX_RPATH TRUE
