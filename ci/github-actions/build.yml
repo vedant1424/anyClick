@@ -1,0 +1,13 @@
+# Mirror of .github/workflows/build.yml for reference per plan.md
+name: CI (mirror)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Reference CI file. Actual CI lives in .github/workflows/build.yml"
+
+

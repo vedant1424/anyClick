@@ -1,0 +1,54 @@
+syntax = "proto3";
+package remote;
+
+message SessionHandshake {
+  string device_id = 1;        // unique id
+  uint32 proto_version = 2;    // version
+  bytes  eph_pubkey = 3;       // ephemeral ECDHE public key
+  string pin = 4;              // optional pin (client provides)
+}
+
+message SessionAccept {
+  string device_id = 1;
+  bytes  eph_pubkey = 2;       // responder ephemeral pubkey
+}
+
+message Handshake {
+  string client_id = 1;
+  uint32 version = 2;
+  repeated string capabilities = 3;
+}
+
+message MouseEvent {
+  uint64 seq = 1;
+  enum Mode { RELATIVE = 0; ABSOLUTE = 1; }
+  Mode mode = 2;
+  int32 x = 3;
+  int32 y = 4;
+  int32 dx = 5; // use 32-bit for portability in generated code
+  int32 dy = 6;
+  uint64 ts = 7;
+}
+
+message KeyboardEvent {
+  uint64 seq = 1;
+  uint32 scancode = 2;
+  bool down = 3;
+  uint32 modifiers = 4;
+  uint64 ts = 5;
+}
+
+message Envelope {
+  oneof payload {
+    SessionHandshake sess_handshake = 11;
+    SessionAccept sess_accept = 12;
+    Handshake handshake = 1;
+    MouseEvent mouse = 2;
+    KeyboardEvent key = 3;
+    uint64 ping = 20;
+    uint64 pong = 21;
+    bytes blob = 10;
+  }
+}
+
+
